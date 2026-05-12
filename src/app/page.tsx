@@ -1,8 +1,16 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button"
+// import { useState } from "react";
 
 
 export default function Home() {
+  {/* uncomment if you want to test error Boundry */}
+  // const [shouldError, setShouldError] = useState(false);
+
+  // if (shouldError) {
+  //     throw new Error('Testing Error Boundary');
+  //   }
+
   return (
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
@@ -64,6 +72,13 @@ export default function Home() {
               Documentation
             </a>
           </Button>
+          {/* This button is for testing the error boundary. uncomment if you want to test it. */}
+          {/* <button
+              onClick={() => setShouldError(true)}
+              className="bg-red-500 text-white p-2 rounded"
+            >
+              Trigger Error
+            </button> */}
         </div>
       </main>
     </div>
