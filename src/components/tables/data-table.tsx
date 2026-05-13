@@ -4,7 +4,7 @@ import {
   ColumnDef,
   flexRender,
   getCoreRowModel,
-  getPaginationRowModel,
+  PaginationState,
   useReactTable,
 } from "@tanstack/react-table"
 import {
@@ -21,18 +21,27 @@ import { useTranslations } from "next-intl"
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[]
-  data: TData[]
+  data: TData[],
+  rowCount: number;
+  pagination: PaginationState;
+  onPaginationChange: React.Dispatch<React.SetStateAction<PaginationState>>;
 }
 
 export function DataTable<TData, TValue>({
   columns,
   data,
+  rowCount,
+  pagination,
+  onPaginationChange,
 }: DataTableProps<TData, TValue>) {
   const table = useReactTable({
-    data,
+    data: data ?? [],
     columns,
+    pageCount: Math.ceil(rowCount / pagination.pageSize),
+    state: { pagination },
+    onPaginationChange,
+    manualPagination: true, // Tells TanStack not to slice data on client side
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
   })
   const t = useTranslations("table");
 
@@ -82,7 +91,7 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <TablePagination table={table} />
+      <TablePagination table={table} rowCount={rowCount} />
     </div>
   )
 }

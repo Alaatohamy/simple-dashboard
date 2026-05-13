@@ -12,18 +12,20 @@ import { cn } from "@/lib/utils";
 
 interface DataTablePaginationProps<TData> {
   table: Table<TData>
+  rowCount: number 
 }
 
 export function TablePagination<TData>({
   table,
+  rowCount = 0, 
 }: DataTablePaginationProps<TData>) {
   const locale = useLocale();
   const t = useTranslations("table");
 
   const { pagination: { pageIndex, pageSize } } = table.getState()
-  const totalRows = table.getFilteredRowModel().rows.length
-  const startRow = totalRows === 0 ? 0 : pageIndex * pageSize + 1
-  const endRow = Math.min(startRow + pageSize - 1, totalRows)
+
+  const startRow = rowCount === 0 ? 0 : pageIndex * pageSize + 1
+  const endRow = Math.min(startRow + pageSize - 1, rowCount)
 
 console.log("locale", locale)
   const  pageSizeOptions = [5, 10, 20, 50]
@@ -34,7 +36,7 @@ console.log("locale", locale)
       {/* Showing X–Y of Z */}
       <span>
         {t("showing")} {startRow}–{endRow}{" "}
-        {t("of")} {totalRows} {t("results")}
+        {t("of")} {rowCount} {t("results")}
       </span>
 
       <div className="flex items-center gap-3">

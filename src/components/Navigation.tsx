@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-// import { LayoutGrid } from "lucide-react";
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Layout01Icon } from '@hugeicons/core-free-icons'
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
