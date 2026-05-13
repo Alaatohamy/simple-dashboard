@@ -4,8 +4,8 @@
     "products": "Products",
     "title": "Reusable Table Examples",
     "subtitle": "Switch between the two table demos.",
-    "selectableTab": "Selectable",
-    "expandableTab": "Expandable",
+    "selectableTab": "Employees",
+    "expandableTab": "Products",
     "language": "Language",
     "english": "English",
     "arabic": "Arabic"

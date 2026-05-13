@@ -2,7 +2,7 @@
 
 import { ColumnDef } from "@tanstack/react-table"
 import { z } from "zod"
-import { TableActionsMenu } from "@/components/tables/table-actions";
+import { TableActionsMenu } from "@/components/tables/actions-menu";
 
 // 1. Employee Zod Schema
 export const employeeSchema = z.object({

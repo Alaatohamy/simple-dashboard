@@ -2,7 +2,7 @@
 
 import { ColumnDef } from "@tanstack/react-table"
 import { z } from "zod"
-import { TableActionsMenu } from "@/components/tables/table-actions"
+import { TableActionsMenu } from "@/components/tables/actions-menu"
 
 const productVariantSchema = z.object({
   id: z.number(),

@@ -6,8 +6,8 @@ import { PaginationState } from "@tanstack/react-table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getEmployeeColumns } from "@/components/tables/columns/employee";
 import { getProductColumns } from "@/components/tables/columns/products";
-import { DataTable } from "@/components/tables/data-table";
-import { DataTableToolbar } from "@/components/tables/data-table-toolbar";
+import { DataTable } from "@/components/tables/reusable-table";
+import { DataTableToolbar } from "@/components/tables/toolbar";
 import { getEmployees, getProducts } from "@/lib/api";
 import { Employee, Product } from "@/types";
 
