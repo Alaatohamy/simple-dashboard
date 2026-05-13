@@ -19,7 +19,6 @@
     "loading": "جارٍ التحميل...",
     "error": "فشل تحميل البيانات",
     "errorRetry": "أعد المحاولة",
-    "actions": "الإجراءات",
     "showing": "عرض",
     "of": "من",
     "results": "نتيجة",
@@ -37,6 +36,17 @@
     "applyFilters": "تطبيق",
     "filter": "فلترة"
   },
+  "tableActions": {
+    "actions": "الإجراءات",
+    "viewProfile": "عرض الملف",
+    "editEmployee": "تعديل الموظف",
+    "deleteEmployee": "حذف الموظف",
+    "sendEmail": "إرسال بريد إلكتروني",
+    "viewDetails": "عرض التفاصيل",
+    "editProduct": "تعديل المنتج",
+    "deleteProduct": "حذف المنتج",
+    "markDiscontinued": "تحديد كمتوقف"
+  },
   "employees": {
     "title": "دليل الموظفين",
     "subtitle": "إدارة وعرض جميع موظفي الشركة",
@@ -51,10 +61,6 @@
     "bulkDelete": "حذف المحدد",
     "export": "تصدير CSV",
     "invite": "دعوة موظف",
-    "viewProfile": "عرض الملف",
-    "editEmployee": "تعديل الموظف",
-    "deleteEmployee": "حذف الموظف",
-    "sendEmail": "إرسال بريد إلكتروني",
     "selectedCount": "تم تحديد {count} موظفين"
   },
   "status": {
@@ -84,10 +90,6 @@
     "price": "السعر",
     "rating": "التقييم",
     "variants": "المتغيرات",
-    "viewDetails": "عرض التفاصيل",
-    "editProduct": "تعديل المنتج",
-    "deleteProduct": "حذف المنتج",
-    "markDiscontinued": "تحديد كمتوقف",
     "sku": "رمز المنتج",
     "color": "اللون",
     "size": "الحجم",

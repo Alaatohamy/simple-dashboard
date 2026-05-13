@@ -19,7 +19,6 @@
     "loading": "Loading...",
     "error": "Failed to load data",
     "errorRetry": "Try again",
-    "actions": "Actions",
     "showing": "Showing",
     "of": "of",
     "results": "results",
@@ -37,6 +36,17 @@
     "applyFilters": "Apply",
     "filter": "Filter"
   },
+  "tableActions": {
+    "actions": "Actions",
+    "viewProfile": "View profile",
+    "editEmployee": "Edit employee",
+    "deleteEmployee": "Delete employee",
+    "sendEmail": "Send email",
+     "viewDetails": "View details",
+    "editProduct": "Edit product",
+    "deleteProduct": "Delete product",
+    "markDiscontinued": "Mark discontinued"
+  },
   "employees": {
     "title": "Employee Directory",
     "subtitle": "Manage and view all company employees",
@@ -51,10 +61,6 @@
     "bulkDelete": "Delete selected",
     "export": "Export CSV",
     "invite": "Invite employee",
-    "viewProfile": "View profile",
-    "editEmployee": "Edit employee",
-    "deleteEmployee": "Delete employee",
-    "sendEmail": "Send email",
     "selectedCount": "{count} employees selected"
   },
   "status": {
@@ -84,10 +90,6 @@
     "price": "Price",
     "rating": "Rating",
     "variants": "Variants",
-    "viewDetails": "View details",
-    "editProduct": "Edit product",
-    "deleteProduct": "Delete product",
-    "markDiscontinued": "Mark discontinued",
     "sku": "SKU",
     "color": "Color",
     "size": "Size",
