@@ -10,6 +10,8 @@ import { DataTable } from "@/components/tables/reusable-table";
 import { DataTableToolbar } from "@/components/tables/toolbar";
 import { getEmployees, getProducts } from "@/lib/api";
 import { Employee, Product } from "@/types";
+import { SubTable } from "@/components/tables/sub-table";
+import { Row } from "@tanstack/react-table"
 
 export function TableToggle() {
   const tNav = useTranslations("nav");
@@ -133,6 +135,7 @@ export function TableToggle() {
               rowCount={productCount}
               pagination={productPagination}
               onPaginationChange={setProductPagination}
+              renderSubComponent={({ row }: { row: Row<Product> }) => <SubTable product={row.original} />}
             />
           )}
         </TabsContent>

@@ -3,6 +3,8 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { z } from "zod"
 import { TableActionsMenu } from "@/components/tables/actions-menu";
+import { Checkbox } from "@/components/ui/checkbox"
+
 
 // 1. Employee Zod Schema
 export const employeeSchema = z.object({
@@ -26,6 +28,25 @@ export const getEmployeeColumns = (
   tStatus: Translator,
   locale: string
 ): ColumnDef<Employee>[] => [
+  {
+    id: "select",
+    header: ({ table }) => (
+      <Checkbox
+        checked={table.getIsAllPageRowsSelected()}
+        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
+        aria-label="Select all"
+      />
+    ),
+    cell: ({ row }) => (
+      <Checkbox
+        checked={row.getIsSelected()}
+        onCheckedChange={(value) => row.toggleSelected(!!value)}
+        aria-label="Select row"
+      />
+    ),
+    enableSorting: false,
+    enableHiding: false,
+  },
   {
     accessorKey: "name",
     header: t("name"),

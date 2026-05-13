@@ -1,10 +1,13 @@
 "use client"
 
+import React from "react"
 import {
   ColumnDef,
   flexRender,
   getCoreRowModel,
+  getExpandedRowModel,
   PaginationState,
+  Row,
   useReactTable,
 } from "@tanstack/react-table"
 import {
@@ -18,13 +21,13 @@ import {
 import { TablePagination } from "./pagination"
 import { useTranslations } from "next-intl"
 
-
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[]
   data: TData[],
   rowCount: number;
   pagination: PaginationState;
   onPaginationChange: React.Dispatch<React.SetStateAction<PaginationState>>;
+  renderSubComponent?: (props: { row: Row<TData> }) => React.ReactNode
 }
 
 export function DataTable<TData, TValue>({
@@ -33,6 +36,7 @@ export function DataTable<TData, TValue>({
   rowCount,
   pagination,
   onPaginationChange,
+  renderSubComponent
 }: DataTableProps<TData, TValue>) {
   const table = useReactTable({
     data: data ?? [],
@@ -42,6 +46,8 @@ export function DataTable<TData, TValue>({
     onPaginationChange,
     manualPagination: true, // Tells TanStack not to slice data on client side
     getCoreRowModel: getCoreRowModel(),
+    getExpandedRowModel: getExpandedRowModel(),
+    getRowCanExpand: (row) => !!renderSubComponent,
   })
   const t = useTranslations("table");
 
@@ -70,17 +76,25 @@ export function DataTable<TData, TValue>({
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  data-state={row.getIsSelected() && "selected"}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              ))
+                <React.Fragment key={row.id}>
+                  <TableRow data-state={row.getIsSelected() && "selected"}>
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+
+                  {/* Nested Sub-Component Expanded Row */}
+                  {row.getIsExpanded() && renderSubComponent && (
+                    <TableRow className="bg-muted/40">
+                      <TableCell colSpan={row.getVisibleCells().length}>
+                        {renderSubComponent({ row })}
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </React.Fragment>
+                ))
             ) : (
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-24 text-center">

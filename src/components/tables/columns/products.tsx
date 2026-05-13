@@ -3,6 +3,9 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { z } from "zod"
 import { TableActionsMenu } from "@/components/tables/actions-menu"
+import { Button } from "@/components/ui/button"
+import { HugeiconsIcon } from '@hugeicons/react';
+import { ArrowDown01Icon, ArrowUp01Icon } from '@hugeicons/core-free-icons';
 
 const productVariantSchema = z.object({
   id: z.number(),
@@ -35,6 +38,32 @@ export const getProductColumns = (
   t: TableTranslations, 
   locale: string
 ): ColumnDef<Product>[] => [
+  {
+    id: "expander",
+    header: () => null,
+    cell: ({ row }) => {
+      return row.getCanExpand() ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={row.getToggleExpandedHandler()}
+          className="h-8 w-8 p-0"
+        >
+          {row.getIsExpanded() ? <HugeiconsIcon
+            icon={ArrowDown01Icon}
+            size={24}
+            color="currentColor"
+            strokeWidth={1.5}
+          /> :<HugeiconsIcon
+            icon={ArrowUp01Icon}
+            size={24}
+            color="currentColor"
+            strokeWidth={1.5}
+          />}
+        </Button>
+      ) : null
+    },
+  },
   {
     accessorKey: "name",
     header: t("name"),
