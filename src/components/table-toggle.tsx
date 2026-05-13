@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { PaginationState } from "@tanstack/react-table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -40,7 +40,9 @@ export function TableToggle() {
   const [employeeCount, setEmployeeCount] = useState(0);
   const [products, setProducts] = useState<Product[]>([]);
   const [productCount, setProductCount] = useState(0);
-  const [loading, setLoading] = useState(true);
+
+  const [isPending, startTransition] = useTransition();
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
 
   // Status mapping profiles
   const employeeStatusOptions = [
@@ -58,20 +60,23 @@ export function TableToggle() {
   useEffect(() => {
     async function loadData() {
       try {
-        setLoading(true);
         if (activeTab === "selectable") {
           const res = await getEmployees(employeePagination.pageIndex + 1, employeePagination.pageSize, employeeFilters);
-          setEmployees(res.data );
-          setEmployeeCount(res.totalCount);
+          startTransition(() => {
+            setEmployees(res.data );
+            setEmployeeCount(res.totalCount);
+          });
         } else {
           const res = await getProducts(productPagination.pageIndex + 1, productPagination.pageSize, productFilters);
-          setProducts(res.data);
-          setProductCount(res.totalCount);
+          startTransition(() => {
+            setProducts(res.data);
+            setProductCount(res.totalCount);
+          });
         }
       } catch (err) {
         console.error(err);
       } finally {
-        setLoading(false);
+        setIsInitialLoading(false);
       }
     }
     loadData();
@@ -105,17 +110,15 @@ export function TableToggle() {
               setEmployeePagination(prev => ({ ...prev, pageIndex: 0 })); // Reset page index on search
             }}
           />
-          {loading ? (
-            <div className="py-10 text-center text-sm text-muted-foreground">Loading Employees...</div>
-          ) : (
             <DataTable 
               columns={employeeColumns} 
               data={employees} 
               rowCount={employeeCount}
               pagination={employeePagination}
               onPaginationChange={setEmployeePagination}
+              isLoading={isInitialLoading}
+              isFetching={isPending}
             />
-          )}
         </TabsContent>
         
         <TabsContent dir={dir} value="expandable">
@@ -126,18 +129,16 @@ export function TableToggle() {
               setProductPagination(prev => ({ ...prev, pageIndex: 0 })); // Reset page index on search
             }}
           />
-          {loading ? (
-            <div className="py-10 text-center text-sm text-muted-foreground">Loading Products...</div>
-          ) : (
             <DataTable 
               columns={productColumns} 
               data={products} 
               rowCount={productCount}
               pagination={productPagination}
               onPaginationChange={setProductPagination}
+              isLoading={isInitialLoading}
+              isFetching={isPending}
               renderSubComponent={({ row }: { row: Row<Product> }) => <SubTable product={row.original} />}
             />
-          )}
         </TabsContent>
       </Tabs>
     </div>

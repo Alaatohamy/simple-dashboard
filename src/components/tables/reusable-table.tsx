@@ -10,6 +10,7 @@ import {
   Row,
   useReactTable,
 } from "@tanstack/react-table"
+import { Skeleton } from "@/components/ui/skeleton"
 import {
   Table,
   TableBody,
@@ -20,6 +21,7 @@ import {
 } from "@/components/ui/table"
 import { TablePagination } from "./pagination"
 import { useTranslations } from "next-intl"
+import { cn } from "@/lib/utils"
 
 interface DataTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[]
@@ -27,7 +29,9 @@ interface DataTableProps<TData, TValue> {
   rowCount: number;
   pagination: PaginationState;
   onPaginationChange: React.Dispatch<React.SetStateAction<PaginationState>>;
-  renderSubComponent?: (props: { row: Row<TData> }) => React.ReactNode
+  renderSubComponent?: (props: { row: Row<TData> }) => React.ReactNode;
+  isLoading: boolean,
+  isFetching: boolean
 }
 
 export function DataTable<TData, TValue>({
@@ -36,7 +40,9 @@ export function DataTable<TData, TValue>({
   rowCount,
   pagination,
   onPaginationChange,
-  renderSubComponent
+  renderSubComponent,
+  isLoading,
+  isFetching,
 }: DataTableProps<TData, TValue>) {
   const table = useReactTable({
     data: data ?? [],
@@ -73,28 +79,37 @@ export function DataTable<TData, TValue>({
               </TableRow>
             ))}
           </TableHeader>
-          <TableBody>
-            {table.getRowModel().rows?.length ? (
+               <TableBody className={cn("transition-opacity duration-200", isFetching && "opacity-50 pointer-events-none")}>
+            {isLoading ? (
+              // 1. Initial Load State: Render Skeleton Lines matching column layout grid dimensions
+              Array.from({ length: pagination.pageSize }).map((_, rowIndex) => (
+                <TableRow key={`skeleton-${rowIndex}`} className="h-12">
+                  {columns.map((_, colIndex) => (
+                    <TableCell key={`cell-${colIndex}`}>
+                      <Skeleton className="h-4 w-full bg-muted-foreground/10 animate-pulse" />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
+            ) : table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
                 <React.Fragment key={row.id}>
-                  <TableRow data-state={row.getIsSelected() && "selected"}>
+                  <TableRow className="h-12" data-state={row.getIsSelected() && "selected"}>
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id}>
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
                     ))}
                   </TableRow>
-
-                  {/* Nested Sub-Component Expanded Row */}
                   {row.getIsExpanded() && renderSubComponent && (
-                    <TableRow className="bg-muted/40">
+                    <TableRow className="bg-muted/30">
                       <TableCell colSpan={row.getVisibleCells().length}>
                         {renderSubComponent({ row })}
                       </TableCell>
                     </TableRow>
                   )}
                 </React.Fragment>
-                ))
+              ))
             ) : (
               <TableRow>
                 <TableCell colSpan={columns.length} className="h-24 text-center">
