@@ -98,6 +98,10 @@ export const getProductColumns = (
   {
     accessorKey: "variants",
     header: t("variants"),
+    cell: ({ row }) => {
+      const variants = row.getValue("variants") as Product["variants"];
+      return variants ? variants.length : 0;
+    },
   },
   {
     id: "actions",
