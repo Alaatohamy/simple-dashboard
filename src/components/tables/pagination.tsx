@@ -27,7 +27,7 @@ export function TablePagination<TData>({
   const startRow = rowCount === 0 ? 0 : pageIndex * pageSize + 1
   const endRow = Math.min(startRow + pageSize - 1, rowCount)
 
-console.log("locale", locale)
+  const isRtl = locale === "ar";
   const  pageSizeOptions = [5, 10, 20, 50]
   return (
     <div className={cn(
@@ -61,7 +61,7 @@ console.log("locale", locale)
         </div>
 
         {/* Page nav */}
-        <div className="flex items-center gap-1">
+        <div className={cn("flex items-center gap-1", isRtl && "flex-row-reverse")}>
           <Button
             variant="outline"
             size="icon"
@@ -74,7 +74,7 @@ console.log("locale", locale)
                 icon={ArrowLeftDoubleIcon}
                 color="currentColor"
                 strokeWidth={1.5}
-                rotate={locale === "ar" ? 180 : undefined}
+                rotate={isRtl ? 180 : undefined}
             />
           </Button>
           <Button
@@ -89,7 +89,7 @@ console.log("locale", locale)
                 icon={ArrowLeft}
                 color="currentColor"
                 strokeWidth={1.5}
-                rotate={locale === "ar" ? 180 : undefined}
+                rotate={isRtl ? 180 : undefined}
             />
           </Button>
 
@@ -109,7 +109,7 @@ console.log("locale", locale)
                 icon={ArrowRight01Icon}
                 color="currentColor"
                 strokeWidth={1.5}
-                rotate={locale === "ar" ? 180 : undefined}
+                rotate={isRtl ? 180 : undefined}
             />
           </Button>
           <Button
@@ -124,7 +124,7 @@ console.log("locale", locale)
                 icon={ArrowRightDoubleIcon}
                 color="currentColor"
                 strokeWidth={1.5}
-                rotate={locale === "ar" ? 180 : undefined}
+                rotate={isRtl ? 180 : undefined}
             />
           </Button>
         </div>
