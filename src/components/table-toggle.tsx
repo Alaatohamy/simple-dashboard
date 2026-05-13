@@ -4,17 +4,24 @@ import { useEffect, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { PaginationState } from "@tanstack/react-table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { employeeColumns } from "@/components/tables/columns/employee";
-import { productColumns } from "@/components/tables/columns/products";
+import { getEmployeeColumns } from "@/components/tables/columns/employee";
+import { getProductColumns } from "@/components/tables/columns/products";
 import { DataTable } from "@/components/tables/data-table";
 import { DataTableToolbar } from "@/components/tables/data-table-toolbar";
 import { getEmployees, getProducts } from "@/lib/api";
 import { Employee, Product } from "@/types";
 
 export function TableToggle() {
-  const t = useTranslations("nav");
+  const tNav = useTranslations("nav");
+  const tProduct = useTranslations("products");
+  const tEmployees = useTranslations("employees");
+  const tStatus = useTranslations("status");
+
   const locale = useLocale();
   const dir = locale === "ar" ? "rtl" : "ltr";
+
+  const productColumns = getProductColumns(tProduct, locale)
+  const employeeColumns = getEmployeeColumns(tEmployees, tStatus, locale)
 
   const [activeTab, setActiveTab] = useState("selectable");
 
@@ -77,15 +84,15 @@ export function TableToggle() {
   ]);
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 p-6">
+    <div className="mx-auto flex w-full flex-1 flex-col gap-6 p-6">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-        <p className="text-muted-foreground">{t("subtitle")}</p>
+        <p className="text-muted-foreground">{tNav("subtitle")}</p>
       </header>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} dir={dir}>
         <TabsList dir={dir}>
-          <TabsTrigger value="selectable"> {t("selectableTab")}</TabsTrigger>
-          <TabsTrigger value="expandable"> {t("expandableTab")}</TabsTrigger>
+          <TabsTrigger value="selectable"> {tNav("selectableTab")}</TabsTrigger>
+          <TabsTrigger value="expandable"> {tNav("expandableTab")}</TabsTrigger>
         </TabsList>
         
         <TabsContent dir={dir} value="selectable">

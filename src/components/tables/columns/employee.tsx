@@ -19,48 +19,57 @@ export const employeeSchema = z.object({
 
 export type Employee = z.infer<typeof employeeSchema>
 
-// 3. Define Columns
-export const employeeColumns: ColumnDef<Employee>[] = [
+type Translator = (key: string) => string
+
+export const getEmployeeColumns = (
+  t: Translator,
+  tStatus: Translator,
+  locale: string
+): ColumnDef<Employee>[] => [
   {
     accessorKey: "name",
-    header: "Name",
+    header: t("name"),
   },
   {
     accessorKey: "email",
-    header: "Email",
+    header: t("email"),
   },
   {
     accessorKey: "department",
-    header: "Department",
+    header: t("department"),
   },
   {
     accessorKey: "role",
-    header: "Role",
+    header: t("role"),
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: t("status"),
     cell: ({ row }) => {
-      const status = row.getValue("status") as string
-      // Example of applying distinct formatting per value
-      return <span className="capitalize">{status.replace("_", " ")}</span>
-    },
+      const rawStatus = row.getValue("status") as string;
+      return <span>{tStatus(`${rawStatus}`)}</span>;
+    }
   },
   {
     accessorKey: "salary",
-    header: "Salary",
+    header: t("salary"),
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("salary"))
-      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount)
+      return new Intl.NumberFormat(locale, { style: "currency", currency: "USD" }).format(amount)
     },
   },
   {
     accessorKey: "location",
-    header: "Location",
+    header: t("location"),
   },
   {
     accessorKey: "joinDate",
-    header: "Join Date",
+    header: t("joinDate"),
+    cell: ({ row }) => {
+      const dateStr = row.getValue("joinDate") as string
+      // Localizes date presentation format automatically
+      return <span>{new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(dateStr))}</span>
+    }
   },
   {
     id: "actions",

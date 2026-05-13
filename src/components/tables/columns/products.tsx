@@ -1,9 +1,8 @@
 "use client"
-// expandable table
 
 import { ColumnDef } from "@tanstack/react-table"
 import { z } from "zod"
-import { TableActionsMenu } from "@/components/tables/table-actions";
+import { TableActionsMenu } from "@/components/tables/table-actions"
 
 const productVariantSchema = z.object({
   id: z.number(),
@@ -30,44 +29,53 @@ export const productSchema = z.object({
 
 export type Product = z.infer<typeof productSchema>
 
-// 4. Define Columns
-export const productColumns: ColumnDef<Product>[] = [
+type TableTranslations = (key: string) => string
+
+export const getProductColumns = (
+  t: TableTranslations, 
+  locale: string
+): ColumnDef<Product>[] => [
   {
     accessorKey: "name",
-    header: "Product Name",
+    header: t("name"),
   },
   {
     accessorKey: "category",
-    header: "Category",
+    header: t("category"),
   },
   {
     accessorKey: "status",
-    header: "Availability",
+    header: t("status"),
     cell: ({ row }) => {
-      const status = row.getValue("status") as string
-      return <span className="capitalize">{status.replace("_", " ")}</span>
-    },
+      const rawStatus = row.getValue("status") as string;
+      return <span>{t(`${rawStatus}`)}</span>;
+    }
   },
   {
     accessorKey: "price",
-    header: "Price",
+    header: t("price"),
     cell: ({ row }) => {
       const price = parseFloat(row.getValue("price"))
-      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price)
+      return new Intl.NumberFormat(locale, { 
+        style: "currency", 
+        currency: "USD" 
+      }).format(price)
     },
   },
   {
     accessorKey: "rating",
-    header: "Rating",
+    header: t("rating"),
   },
   {
     accessorKey: "variants",
-    header: "Variants",
+    header: t("variants"),
   },
   {
-      id: "actions",
-      cell: () => (
-        <TableActionsMenu menuActions={["viewDetails", "editProduct", "deleteProduct", "markDiscontinued"]} />
-      ),
-    },
+    id: "actions",
+    cell: () => (
+      <TableActionsMenu 
+        menuActions={["viewDetails", "editProduct", "deleteProduct", "markDiscontinued"]} 
+      />
+    ),
+  },
 ]

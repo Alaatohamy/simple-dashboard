@@ -11,7 +11,7 @@
     "arabic": "Arabic"
   },
   "table": {
-    "search": "Search...",
+    "search": "Search by Name...",
     "filters": "Filters",
     "clearFilters": "Clear filters",
     "noResults": "No results found",
@@ -96,7 +96,13 @@
     "stock": "Stock",
     "noVariants": "No variants available",
     "variantsTitle": "Product Variants",
-    "description": "Description"
+    "description": "Description",
+    "active": "Active",
+    "inactive": "Inactive",
+    "on_leave": "On Leave",
+    "in_stock": "In Stock",
+    "out_of_stock": "Out of Stock",
+    "discontinued": "Discontinued"
   },
   "common": {
     "all": "All",

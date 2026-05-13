@@ -11,7 +11,7 @@
     "arabic": "العربية"
   },
   "table": {
-    "search": "بحث...",
+    "search": "بحث بالاسم...",
     "filters": "الفلاتر",
     "clearFilters": "مسح الفلاتر",
     "noResults": "لا توجد نتائج",
@@ -96,7 +96,13 @@
     "stock": "المخزون",
     "noVariants": "لا توجد متغيرات",
     "variantsTitle": "متغيرات المنتج",
-    "description": "الوصف"
+    "description": "الوصف",
+     "active": "نشط",
+    "inactive": "غير نشط",
+    "on_leave": "في إجازة",
+    "in_stock": "متوفر",
+    "out_of_stock": "غير متوفر",
+    "discontinued": "متوقف"
   },
   "common": {
     "all": "الكل",
