@@ -60,7 +60,7 @@ export function DataTable<TData, TValue>({
   return (
     <div>
       <div className="overflow-hidden rounded-md border">
-        <Table>
+        <Table className={`w-full ${isLoading ? "table-fixed" : ""}`}>
           <TableHeader className="bg-slate-50/70 dark:bg-slate-900/50 border-b border-border/60">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -115,9 +115,10 @@ export function DataTable<TData, TValue>({
                 </React.Fragment>
               ))
             ) : (
-              <TableRow>
+              <TableRow className="h-24">
                 <TableCell colSpan={columns.length} className="h-24 text-center">
-                  {t("noResults")}
+                   <p className="font-medium text-foreground">{t("noResults")}</p>
+                   <p className="text-sm">{t("noResultsDesc")}</p>
                 </TableCell>
               </TableRow>
             )}

@@ -69,8 +69,8 @@ export const getEmployeeColumns = (
       const rawStatus = row.getValue("status") as Employee["status"];
       const map: Record<Employee["status"], "success" | "secondary" | "warning"> = {
         active: "success",
-        inactive: "secondary",
-        on_leave: "warning",
+        inactive: "warning",
+        on_leave: "secondary",
       };
       return <Badge variant={map[rawStatus]}>{tStatus(`${rawStatus}`)}</Badge>
     }
