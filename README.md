@@ -17,7 +17,7 @@ npm run dev
 open http://localhost:3000
 ```
 
-The app redirects to `/employees` by default.
+The app redirects to `/en` by default.
 
 ---
 
@@ -26,19 +26,14 @@ The app redirects to `/employees` by default.
 ```bash
 # Run all tests
 npm test
-
-# Watch mode
-npm run test:watch
-
-# Coverage report
-npm run test:coverage
 ```
 
 ---
 
 ## Running Server
-
+```bash
 npm run server
+```
 
 ## Pages
 
