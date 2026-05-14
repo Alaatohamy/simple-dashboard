@@ -61,7 +61,7 @@ export function TablePagination<TData>({
         </div>
 
         {/* Page nav */}
-        <div className={cn("flex items-center gap-1", isRtl && "flex-row-reverse")}>
+        <div className={cn("flex items-center gap-1")}>
           <Button
             variant="outline"
             size="icon"
@@ -74,7 +74,7 @@ export function TablePagination<TData>({
                 icon={ArrowLeftDoubleIcon}
                 color="currentColor"
                 strokeWidth={1.5}
-                rotate={isRtl ? 180 : undefined}
+                 className="rtl:rotate-180"
             />
           </Button>
           <Button
@@ -89,7 +89,7 @@ export function TablePagination<TData>({
                 icon={ArrowLeft}
                 color="currentColor"
                 strokeWidth={1.5}
-                rotate={isRtl ? 180 : undefined}
+                className="rtl:rotate-180"
             />
           </Button>
 
@@ -109,7 +109,7 @@ export function TablePagination<TData>({
                 icon={ArrowRight01Icon}
                 color="currentColor"
                 strokeWidth={1.5}
-                rotate={isRtl ? 180 : undefined}
+                className="rtl:rotate-180"
             />
           </Button>
           <Button
@@ -124,7 +124,7 @@ export function TablePagination<TData>({
                 icon={ArrowRightDoubleIcon}
                 color="currentColor"
                 strokeWidth={1.5}
-                rotate={isRtl ? 180 : undefined}
+                className="rtl:rotate-180"
             />
           </Button>
         </div>
