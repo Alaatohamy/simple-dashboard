@@ -6,6 +6,7 @@ import { TableActionsMenu } from "@/components/tables/actions-menu"
 import { Button } from "@/components/ui/button"
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowDown01Icon, ArrowUp01Icon } from '@hugeicons/core-free-icons';
+import { Badge } from "@/components/ui/badge"
 
 const productVariantSchema = z.object({
   id: z.number(),
@@ -76,8 +77,13 @@ export const getProductColumns = (
     accessorKey: "status",
     header: t("status"),
     cell: ({ row }) => {
-      const rawStatus = row.getValue("status") as string;
-      return <span>{t(`${rawStatus}`)}</span>;
+      const rawStatus = row.getValue("status") as Product["status"];
+       const map: Record<Product["status"], "success" | "secondary" | "warning"> = {
+        in_stock: "success",
+        out_of_stock: "warning",
+        discontinued: "secondary",
+      };
+      return <Badge variant={map[rawStatus]}>{t(`${rawStatus}`)}</Badge>
     }
   },
   {

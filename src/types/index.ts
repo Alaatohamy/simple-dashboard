@@ -91,3 +91,5 @@ export interface Product {
 
 // Locale types
 export type Locale = "en" | "ar";
+
+export type Translator = (key: string) => string

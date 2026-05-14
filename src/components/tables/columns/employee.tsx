@@ -4,7 +4,8 @@ import { ColumnDef } from "@tanstack/react-table"
 import { z } from "zod"
 import { TableActionsMenu } from "@/components/tables/actions-menu";
 import { Checkbox } from "@/components/ui/checkbox"
-
+import { Translator } from "@/types/index"
+import { Badge } from "@/components/ui/badge";
 
 // 1. Employee Zod Schema
 export const employeeSchema = z.object({
@@ -20,8 +21,6 @@ export const employeeSchema = z.object({
 })
 
 export type Employee = z.infer<typeof employeeSchema>
-
-type Translator = (key: string) => string
 
 export const getEmployeeColumns = (
   t: Translator,
@@ -67,8 +66,13 @@ export const getEmployeeColumns = (
     accessorKey: "status",
     header: t("status"),
     cell: ({ row }) => {
-      const rawStatus = row.getValue("status") as string;
-      return <span>{tStatus(`${rawStatus}`)}</span>;
+      const rawStatus = row.getValue("status") as Employee["status"];
+      const map: Record<Employee["status"], "success" | "secondary" | "warning"> = {
+        active: "success",
+        inactive: "secondary",
+        on_leave: "warning",
+      };
+      return <Badge variant={map[rawStatus]}>{tStatus(`${rawStatus}`)}</Badge>
     }
   },
   {

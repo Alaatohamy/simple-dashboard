@@ -61,7 +61,7 @@ export function DataTable<TData, TValue>({
     <div>
       <div className="overflow-hidden rounded-md border">
         <Table>
-          <TableHeader>
+          <TableHeader className="bg-slate-50/70 dark:bg-slate-900/50 border-b border-border/60">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
@@ -94,7 +94,11 @@ export function DataTable<TData, TValue>({
             ) : table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
                 <React.Fragment key={row.id}>
-                  <TableRow className="h-12" data-state={row.getIsSelected() && "selected"}>
+                  <TableRow className={cn(
+                        "h-[64px] border-b border-border/40 transition-colors duration-150 text-slate-900 dark:text-slate-100",
+                        row.getIsSelected() && "bg-blue-50/40 dark:bg-blue-950/20 hover:bg-blue-50/60 dark:hover:bg-blue-950/30"
+                      )} 
+                  data-state={row.getIsSelected() && "selected"}>
                     {row.getVisibleCells().map((cell) => (
                       <TableCell key={cell.id}>
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
