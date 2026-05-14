@@ -81,14 +81,8 @@ src/
 ├── types/
 │   └── index.ts                 # All TypeScript types
 └── __tests__/
-    ├── GenericTable.test.tsx
-    ├── TableToolbar.test.tsx
-    ├── TablePagination.test.tsx
-    ├── ErrorBoundary.test.tsx
-    ├── apiLogic.test.ts
-    ├── mockData.test.ts
-    ├── i18n.test.ts
-    └── utils.test.ts
+    │   ├── setup-mocks.ts
+    │   └── sub-table.test.tsx 
 ```
 
 ## Mock Data
